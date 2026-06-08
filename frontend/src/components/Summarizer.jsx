@@ -107,7 +107,10 @@ async function handleDocFile(file) {
     console.log("Running handle summarize function")
     if (mode === 'url') {
       if (!urlVal.trim()) { alert('Please enter a YouTube URL.'); return; }
+      console.log("URL IS HERE")
       content = urlVal.trim();
+      console.log(content)
+      
     } else if (mode === 'text') {
       if (!textVal.trim()) { alert('Please paste some text.'); return; }
       content = textVal.trim();

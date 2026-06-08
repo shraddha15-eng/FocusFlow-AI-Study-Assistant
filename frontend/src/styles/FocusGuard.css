@@ -1,0 +1,100 @@
+/* ── CAMERA WRAPPER ── */
+.cam-wrapper {
+  position: relative;
+  width: 100%;
+  max-width: 320px;
+  aspect-ratio: 4 / 3;
+  border-radius: var(--rad);
+  overflow: hidden;
+  background: #000;
+  border: 1px solid var(--bdr);
+  margin: 0 auto;
+}
+
+.cam-off-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: .5rem;
+  color: var(--ink3);
+  background: var(--bg2);
+}
+.cam-off-overlay i { font-size: 36px; }
+.cam-off-overlay p { font-size: 12px; }
+
+/* ── FOCUS METER ── */
+.focus-meter {
+  height: 10px;
+  border-radius: 5px;
+  background: var(--bg3);
+  overflow: hidden;
+  border: 1px solid var(--bdr);
+}
+.focus-meter-fill {
+  height: 100%;
+  border-radius: 5px;
+  transition: width .6s ease, background .4s;
+  background: var(--accent);
+}
+
+/* ── FOCUS STATE DISPLAY ── */
+.focus-state-display {
+  text-align: center;
+  padding: 1.25rem;
+  border-radius: var(--rad);
+  border: 1px solid var(--bdr);
+  background: var(--bg2);
+  margin-bottom: 1rem;
+  transition: all .4s;
+}
+
+.fsd-icon  { font-size: 36px; margin-bottom: .25rem; }
+
+.fsd-label {
+  font-family: var(--ffd);
+  font-size: 22px;
+  font-weight: 800;
+  letter-spacing: -1px;
+  transition: color .4s;
+}
+.fsd-label.focused    { color: var(--accent);  }
+.fsd-label.distracted { color: var(--danger);  }
+.fsd-label.away       { color: var(--warn);    }
+
+.fsd-sub { font-size: 13px; color: var(--ink2); margin-top: .25rem; }
+
+/* ── ACTIVITY LOG ── */
+.alert-log {
+  max-height: 220px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.log-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 7px 10px;
+  border-radius: var(--rad-sm);
+  background: var(--bg2);
+  font-size: 12px;
+  border-left: 3px solid var(--bdr2);
+  animation: slideIn .2s ease;
+}
+@keyframes slideIn {
+  from { opacity: 0; transform: translateX(-6px); }
+  to   { opacity: 1; transform: none; }
+}
+
+.log-item.warn   { border-color: var(--warn);   background: var(--warn-lt);   }
+.log-item.danger { border-color: var(--danger);  background: var(--danger-lt); }
+.log-item.good   { border-color: var(--accent);  background: var(--accent-lt); }
+
+.log-item i  { font-size: 14px; }
+.log-text    { flex: 1; color: var(--ink2); }
+.log-time    { font-size: 10px; color: var(--ink3); white-space: nowrap; }

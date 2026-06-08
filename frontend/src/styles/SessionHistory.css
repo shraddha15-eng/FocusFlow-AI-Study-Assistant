@@ -1,0 +1,64 @@
+/* ── HISTORY LIST ── */
+.hist-list {
+  display: flex;
+  flex-direction: column;
+  gap: .75rem;
+}
+
+.hist-item {
+  background: var(--card);
+  border: 1px solid var(--bdr);
+  border-radius: var(--rad);
+  padding: 1rem 1.25rem;
+  box-shadow: var(--shadow);
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+/* ── ICON BADGE ── */
+.hist-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  flex-shrink: 0;
+}
+.hist-icon.focus   { background: var(--accent-lt); color: var(--accent); }
+.hist-icon.quiz    { background: var(--info-lt);   color: var(--info);   }
+.hist-icon.summary { background: var(--warn-lt);   color: var(--warn);   }
+
+/* ── INFO ── */
+.hist-info { flex: 1; min-width: 0; }
+
+.hist-title {
+  font-weight: 600;
+  font-size: 14px;
+  color: var(--ink);
+  margin-bottom: 2px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.hist-meta { font-size: 12px; color: var(--ink3); }
+
+.hist-score {
+  font-family: var(--ffd);
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--ink);
+  white-space: nowrap;
+}
+
+/* ── EMPTY STATE ── */
+.hist-empty {
+  text-align: center;
+  padding: 3rem 1rem;
+  color: var(--ink3);
+}
+.hist-empty i { font-size: 40px; display: block; margin-bottom: .75rem; }
+.hist-empty p { font-size: 14px; line-height: 1.6; }

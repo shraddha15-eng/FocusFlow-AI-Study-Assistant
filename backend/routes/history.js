@@ -16,7 +16,7 @@ function getStore(sessionId) {
   return store.get(sessionId);
 }
 
-// ── GET /api/history/:sessionId ───────────────────────────
+// ── GET /api/history/:sessionId ────────────────────────
 router.get('/:sessionId', (req, res) => {
   const history = getStore(req.params.sessionId);
   res.json({ history });

@@ -1,0 +1,14 @@
+
+----------frontend---------
+
+cd frontend
+npm install --> for downloading node modules
+npm install axios mammoth
+
+---------backend---------
+
+cd backend
+npm install--> for downloading node modules
+npm install express cors helmet morgan express-rate-limit @google/genai youtube-transcript
+
+

@@ -18,8 +18,8 @@ app.use(express.json({ limit: '10mb' })); // allow large PDF text payloads
 // CORS - allow the React dev server (and production URL)
 const allowedOrigins = [
   process.env.CORS_ORIGIN || 'http://localhost:5173'
-  // ,'http://localhost:3000',
 ];
+
 app.use(cors({
   origin: (origin, cb) => {
     // allow non-browser requests (Postman, curl) and listed origins
@@ -62,5 +62,5 @@ app.use((err, _req, res, _next) => {
 app.listen(PORT, () => {
   console.log(`\n🚀 FocusFlow backend running on http://localhost:${PORT}`);
   console.log(`   CORS origin: ${allowedOrigins.join(', ')}`);
-  console.log(`   Anthropic key: ${process.env.ANTHROPIC_API_KEY ? '✅ set' : '❌ MISSING – set ANTHROPIC_API_KEY in .env'}\n`);
+  console.log(`   GEMINI key: ${process.env.GEMINI_API_KEY ? '✅ set' : '❌ MISSING – set GEMINI_API_KEY in .env'}\n`);
 });

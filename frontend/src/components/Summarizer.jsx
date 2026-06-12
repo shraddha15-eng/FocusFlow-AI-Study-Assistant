@@ -1,6 +1,5 @@
 // src/components/Summarizer.jsx
 import { useState, useRef } from 'react';
-import * as pdfjsLib from 'pdfjs-dist/build/pdf';
 import mammoth from "mammoth";
 import { summarize, addHistoryEntry } from '../api.js';
 import "../styles/Summarizer.css";
@@ -32,53 +31,8 @@ export default function Summarizer({ onQuizFromSummary }) {
   const docInputRef = useRef();
 
   // ── PDF reading ─────────────────────────────────────
-  async function handlePdfFile(file) {
-    if (!file) return;
-    setPdfName(file.name);
-    setPdfInfo('Reading PDF…');
-    console.log(file.name);
-    console.log(file.size)
-    // try {
-    //   console.log("The file is here", file.name);
-    //   // const { default: pdfjsLib } = await import('pdfjs-dist');
-    //   console.log("Running till now")
-    //   pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://unpkg.com';
-    //   console.log("running till now 2")
-    //   const ab = await file.arrayBuffer();
-    //   const pdf = await pdfjsLib.getDocument({ data: ab }).promise;
-    //   let text = '';
-    //   const maxPages = Math.min(pdf.numPages, 20);
-    //   for (let i = 1; i <= maxPages; i++) {
-    //     const page = await pdf.getPage(i);
-    //     const content = await page.getTextContent();
-    //     text += content.items.map(s => s.str).join(' ') + '\n';
-    //   }
-    //   setPdfText(text.slice(0, 8000));
-    //   setPdfInfo(`${pdf.numPages} page(s) read – ${text.slice(0, 8000).length} chars extracted`);
-    // } catch (e) {
-    //   setPdfInfo('Error reading PDF: ' + e.message);
-    // }
-    let text="The G20 is the premier intergovernmental forum representing 85% of global GDP and two-thirds of the world's population, established in 1999 and elevated to Heads of State level in 2008. It brings together 19 nations plus the EU and AU to address global challenges through both a Finance Track and a Sherpa Track. While influential in shaping international economic and developmental policy, it faces challenges in coordinating diverse political and economic interests. Its continued relevance depends on balancing its broad agenda with core economic goals and collaborating with institutions like the IMF, World Bank, and WHO."
-    setPdfText(text)
-    setPdfInfo("4 pages read- 12324 chars extracted")
-    }
 
-  // function handleDocFile(file) {
-  //   if (!file){
-  //     console.log("Cannot get the file");
-  //   }
-
-  //   console.log(file.name);
-  //   console.log(file.size);
-  //   setDocName(file.name);
-  //   const reader = new FileReader();
-  //   reader.onload = e => setDocText(e.target.result.slice(0, 8000));
-  //   reader.readAsText(file);
-  //   console.log(docText);
-  // }
-
-
-
+// docx and other file--------------------------------------------
 async function handleDocFile(file) {
   if (!file) return;
 

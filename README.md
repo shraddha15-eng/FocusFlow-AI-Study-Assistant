@@ -1,94 +1,146 @@
 # FocusFlow AI
 
-Smart Study Companion with Focus Guard, AI Quiz Bot, and Content Summarizer.
+An AI-powered study companion that helps students stay focused, generate quizzes, summarize study material, and track study sessions.
+
+## Features
+
+### Focus Guard
+- Real-time eye tracking using MediaPipe Face Mesh
+- Detects tab switching and distractions
+- Calculates a live focus score
+- Session timer
+
+### AI Quiz Bot
+- Generates quizzes using Claude AI
+- Supports MCQ and True/False questions
+- Adjustable difficulty levels
+- Instant feedback
+
+### AI Content Summarizer
+- Summarizes:
+  - Text
+  - PDFs
+  - YouTube URLs
+  - Documents
+- Produces concise study notes
+
+### Session History
+- Stores study sessions
+- View previous sessions
+- Filter history
+- Export or clear history
+
+---
+### Screenshots
+
+(Focus Guard Screenshot)
+![Home](frontend/images/home.jpeg)
+
+(Quizbot Screenshot)
+![Quiz Bot](frontend/images/quiz.jpeg)
+
+(Summarizer Screenshot)
+![Summarizer](frontend/images/summarizer.jpeg)
+
+(History Screenshot)
+![History](frontend/images/history.jpeg)
+
+## Tech Stack
+
+### Frontend
+- React
+- Vite
+- CSS
+
+### Backend
+- Node.js
+- Express.js
+
+### AI
+- Anthropic Claude API
+
+### Computer Vision
+- MediaPipe Face Mesh
+
+---
 
 ## Project Structure
 
 ```
-focusflow/
-├── backend/          # Node.js / Express API server
-│   ├── server.js         ← Entry point (Express app)
-│   ├── routes/
-│   │   ├── claude.js     ← /api/claude/quiz  &  /api/claude/summarize
-│   │   └── history.js    ← /api/history/:sessionId  (CRUD)
-│   ├── services/
-│   │   └── anthropic.js  ← Claude API wrapper (callClaude, callClaudeJSON)
-│   ├── .env.example      ← Copy to .env and fill in your API key
+FocusFlow-AI
+│
+├── backend
+│   ├── routes
+│   ├── services
+│   ├── server.js
 │   └── package.json
 │
-└── frontend/         # React + Vite
-    ├── index.html
-    ├── vite.config.js    ← Dev proxy → backend:3001
-    └── src/
-        ├── main.jsx
-        ├── App.jsx           ← Layout, navigation, panel switching
-        ├── App.css           ← All component styles
-        ├── api.js            ← fetch wrappers for all backend routes
-        ├── components/
-        │   ├── FocusGuard.jsx    ← Camera, MediaPipe eye tracking, session timer
-        │   ├── QuizBot.jsx       ← AI quiz generator and quiz UI
-        │   ├── Summarizer.jsx    ← URL / text / PDF / doc summarizer
-        │   └── SessionHistory.jsx← History list with filter/export/clear
-        └── hooks/
-            └── useEyeTracking.js ← MediaPipe Face Mesh hook
+├── frontend
+│   ├── src
+│   ├── components
+│   ├── hooks
+│   └── package.json
+│
+└── README.md
 ```
 
-## Setup
+---
 
-### 1. Backend
+## Installation
+
+### Backend
 
 ```bash
 cd backend
-cp .env.example .env
-# Edit .env and set ANTHROPIC_API_KEY=sk-ant-...
-
 npm install
-npm run dev       # starts on http://localhost:3001
+npm run dev
 ```
 
-### 2. Frontend
+### Frontend
 
 ```bash
 cd frontend
 npm install
-npm run dev       # starts on http://localhost:5173
+npm run dev
 ```
 
-The Vite dev server proxies `/api/*` → `http://localhost:3001` automatically.
-
-### Production build
-
-```bash
-cd frontend
-npm run build     # outputs to frontend/dist/
-
-# Serve dist/ with any static host, or mount it via Express:
-# app.use(express.static('../frontend/dist'));
-```
-
-## API Endpoints
-
-| Method | Path | Description |
-|--------|------|-------------|
-| `GET` | `/health` | Server health check |
-| `POST` | `/api/claude/quiz` | Generate AI quiz (`topic`, `difficulty`, `numQuestions`, `quizType`) |
-| `POST` | `/api/claude/summarize` | Summarize content (`mode`, `content`) |
-| `GET` | `/api/history/:sessionId` | Fetch session history |
-| `POST` | `/api/history/:sessionId` | Add a history entry |
-| `DELETE` | `/api/history/:sessionId` | Clear history |
-
-## Features
-
-- **Focus Guard** – MediaPipe Face Mesh eye tracking, tab-switch detection, real-time focus score
-- **Quiz Bot** – AI-generated MCQ/True-False quizzes at configurable difficulty
-- **Summarizer** – Summarize YouTube URLs, pasted text, PDFs, or text files
-- **Session History** – All sessions stored server-side (swap for DB in production)
+---
 
 ## Environment Variables
 
-| Variable | Description |
-|----------|-------------|
-| `ANTHROPIC_API_KEY` | Your Anthropic API key (required) |
-| `PORT` | Backend port (default: `3001`) |
-| `CORS_ORIGIN` | Frontend URL for CORS (default: `http://localhost:5173`) |
-| `NODE_ENV` | `development` or `production` |
+Create a `.env` file inside the backend folder.
+
+```
+ANTHROPIC_API_KEY=your_api_key
+PORT=3001
+CORS_ORIGIN=http://localhost:5173
+```
+
+---
+
+## API Endpoints
+
+| Method | Endpoint | Description |
+|---------|----------|-------------|
+| GET | /health | Health Check |
+| POST | /api/claude/quiz | Generate Quiz |
+| POST | /api/claude/summarize | Summarize Content |
+| GET | /api/history/:sessionId | Get History |
+| POST | /api/history/:sessionId | Save History |
+| DELETE | /api/history/:sessionId | Delete History |
+
+---
+
+## Future Improvements
+
+- User authentication
+- Cloud database integration
+- Performance analytics dashboard
+- Mobile-friendly interface
+- Gamification and study streaks
+
+---
+
+## Author
+
+Shraddha Pal

@@ -33,16 +33,16 @@ An AI-powered study companion that helps students stay focused, generate quizzes
 ---
 ### Screenshots
 
-(Focus Guard Screenshot)
+### Home Page
 ![Home](frontend/images/home.jpeg)
 
-(Quizbot Screenshot)
-![Quiz Bot](frontend/images/quiz.jpeg)
+### Quizbot Page
+![Quiz Bot](frontend/images/quizbot.jpeg)
 
-(Summarizer Screenshot)
+### Summarizer 
 ![Summarizer](frontend/images/summarizer.jpeg)
 
-(History Screenshot)
+### History 
 ![History](frontend/images/history.jpeg)
 
 ## Tech Stack

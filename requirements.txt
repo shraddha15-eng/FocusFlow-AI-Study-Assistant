@@ -12,3 +12,10 @@ npm install--> for downloading node modules
 npm install express cors helmet morgan express-rate-limit @google/genai youtube-transcript
 
 
+FocusFlow-AI/
+│
+├── backend/
+├── frontend/
+├── README.md
+├── .gitignore
+├── LICENSE (optional)
